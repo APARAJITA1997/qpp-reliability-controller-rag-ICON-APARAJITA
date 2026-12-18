@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qpp-rag"
+version = "1.0.0"
+description = "Query performance prediction as a reliability controller for adaptive retrieval-augmented generation"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Aparajita Sinha"}, {name = "Kunal Chakma"}]
+requires-python = ">=3.9"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,50 @@
+# Settings from the paper (Section 3, Section 4.3 and Table 9).
+# Values marked "not reported" are implementation choices: replace them with
+# the values used in your own experiments if they differ.
+
+seed: 42
+
+retrieval:
+  dense_model: sentence-transformers/msmarco-distilbert-base-v4
+  reranker: cross-encoder/ms-marco-MiniLM-L-6-v2
+  first_stage_depth: 100      # per first-stage retriever, before reranking (not reported)
+  num_candidates: 50          # N
+  batch_size: 64
+
+features:
+  embed_model: sentence-transformers/all-MiniLM-L6-v2
+  pool_size: 20               # N0
+  high_sim_threshold: 0.5     # threshold for high_sim_count (not reported)
+  stats_max_docs: 1000000     # documents sampled for IDF and collection statistics (not reported)
+
+controller:
+  candidates: [random_forest, xgboost, lightgbm]
+  model_params:               # hyperparameters (not reported); library defaults otherwise
+    random_forest: {n_estimators: 300}
+    xgboost: {n_estimators: 300}
+    lightgbm: {n_estimators: 300}
+  cv_folds: 5
+  cv_seeds: [0, 1, 2, 3, 4]
+  lower_percentile: 33        # tau1, Equation (4)
+  upper_percentile: 66        # tau2, Equation (5)
+  depth: {low: 50, mid: 30, high: 20}           # k(q), Equation (6)
+  weight: {low: 0.25, mid: 0.55, high: 0.80}    # lambda(q), Equation (8)
+  kappa_weights: linear       # weighting of Cohen's kappa (not reported)
+
+baseline_depth: 20            # Baseline RAG and KG-RAG
+
+kg:
+  spacy_model: en_core_web_sm
+  window: 5
+  min_edge_count: 2
+  max_neighbours: 5
+  alpha: 0.70                 # Equation (9)
+  max_docs: null              # limit on documents used to build the graph
+
+generation:
+  model: Qwen/Qwen2.5-7B-Instruct
+  max_new_tokens: 256
+
+evaluation:
+  nli_model: cross-encoder/nli-deberta-v3-large
+  judge_model: mistralai/Mistral-7B-Instruct-v0.3

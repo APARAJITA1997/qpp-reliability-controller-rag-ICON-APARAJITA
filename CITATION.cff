@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "Query Performance Prediction as a Reliability Controller for Adaptive Retrieval-Augmented Generation"
+authors:
+  - family-names: Sinha
+    given-names: Aparajita
+    affiliation: National Institute of Technology Agartala
+  - family-names: Chakma
+    given-names: Kunal
+    affiliation: National Institute of Technology Agartala
+license: MIT
+preferred-citation:
+  type: conference-paper
+  title: "Query Performance Prediction as a Reliability Controller for Adaptive Retrieval-Augmented Generation: A Decision-Centric Framework"
+  authors:
+    - family-names: Sinha
+      given-names: Aparajita
+    - family-names: Chakma
+      given-names: Kunal
+  conference:
+    name: "International Conference on Natural Language Processing (ICON 2026)"
+  year: 2026

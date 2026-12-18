@@ -1,0 +1,2 @@
+# Used only to validate the QPP regressor against MRR@10 (no generation).
+_base_: default.yaml
